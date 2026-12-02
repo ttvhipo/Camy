@@ -2,7 +2,7 @@ name: build
 on: [workflow_dispatch, push]
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Generate Xcode project
