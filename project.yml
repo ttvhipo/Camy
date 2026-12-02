@@ -1,0 +1,25 @@
+name: CamStream
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  CamStream:
+    type: application
+    platform: iOS
+    sources: [CamStream]
+    info:
+      path: CamStream/Info.plist
+      properties:
+        CFBundleDisplayName: CamStream
+        NSCameraUsageDescription: Streams the camera to your PC
+        NSLocalNetworkUsageDescription: Lets your PC find this phone and receive the video
+        NSBonjourServices:
+          - _camstream._tcp
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.camstream
+        SWIFT_VERSION: "5.0"

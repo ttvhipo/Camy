@@ -1,0 +1,37 @@
+name: build
+on: [workflow_dispatch, push]
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Build unsigned IPA
+        run: |
+          xcodebuild -project CamStream.xcodeproj -scheme CamStream \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/CamStream.app Payload/
+          zip -r CamStream.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CamStream-ipa
+          path: CamStream.ipa
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build exe
+        run: |
+          pip install av pyvirtualcam numpy pillow zeroconf customtkinter pyinstaller
+          pyinstaller --onefile --windowed --name CamStream --collect-all av --collect-all pyvirtualcam --collect-all zeroconf --collect-all customtkinter pc/camstream_pc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CamStream-exe
+          path: dist/CamStream.exe
